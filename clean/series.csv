@@ -1,0 +1,18 @@
+series_id,source_id,title,unit,currency,price_basis,frequency,seasonally_adjusted,notes
+se_hcons_cp02_current,se_scb_hcons_q_coicop_sa,"Alcoholic beverages, tobacco and narcotics, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP02, ContentsCode 0000079O"
+se_hcons_cp02_fixed,se_scb_hcons_q_coicop_sa,"Alcoholic beverages, tobacco and narcotics, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP02, ContentsCode 0000079L"
+se_hcons_cp03_current,se_scb_hcons_q_coicop_sa,"Clothing and footwear, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP03, ContentsCode 0000079O"
+se_hcons_cp03_fixed,se_scb_hcons_q_coicop_sa,"Clothing and footwear, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP03, ContentsCode 0000079L"
+se_hcons_cp08_current,se_scb_hcons_q_coicop_sa,"Information and communication, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP08, ContentsCode 0000079O"
+se_hcons_cp08_fixed,se_scb_hcons_q_coicop_sa,"Information and communication, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP08, ContentsCode 0000079L"
+se_hcons_cp09_current,se_scb_hcons_q_coicop_sa,"Recreation, sport and culture, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP09, ContentsCode 0000079O"
+se_hcons_cp09_fixed,se_scb_hcons_q_coicop_sa,"Recreation, sport and culture, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP09, ContentsCode 0000079L"
+se_hcons_cp11_current,se_scb_hcons_q_coicop_sa,"Restaurants and accommodation services, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP11, ContentsCode 0000079O"
+se_hcons_cp11_fixed,se_scb_hcons_q_coicop_sa,"Restaurants and accommodation services, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal CP11, ContentsCode 0000079L"
+se_hcons_s14_current,se_scb_hcons_q_coicop_sa,"Household consumption, total, current prices",SEK million,SEK,current,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal S14, ContentsCode 0000079O"
+se_hcons_s14_fixed,se_scb_hcons_q_coicop_sa,"Household consumption, total, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T14KvN, Andamal S14, ContentsCode 0000079L"
+se_gdp_fixed,se_scb_gdp_q_sa,"GDP, fixed prices (ref. 2025)",SEK million,SEK,fixed,quarterly,true,"SCB NR0103ENS2010T10SKv, BNPM, NR0103CE"
+se_unemployment_rate,se_scb_aku_unemployment_m,"Unemployment rate, 15-74",percent,,,monthly,true,"SCB AKURLBefM, ALÖSP, SR_DATA, 1+2, tot15-74. A rate: do not index it."
+se_kpif,se_scb_kpif_m,KPIF (CPI with fixed interest rate),index 2020=100,,,monthly,false,"SCB KPIF2020, 000007ZN"
+lilly_revenue,glp1_lilly_revenue_q,"Eli Lilly, total revenue",USD million,USD,current,quarterly,false,SEC companyconcept us-gaap:Revenues. Latest-filed values. 8 Q4 values derived as full year minus Q1-Q3.
+mcdonalds_revenue,cmp_mcdonalds_revenue_q,"McDonald's, total revenues",USD million,USD,current,quarterly,false,SEC companyconcept us-gaap:Revenues. Latest-filed values. 8 Q4 values derived as full year minus Q1-Q3.

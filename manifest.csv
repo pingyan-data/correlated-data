@@ -1,1 +1,7 @@
 file,source_id,source_url,fetched_at_utc,sha256,bytes
+raw/scb/hcons_q_sa.json,se_scb_hcons_q_coicop_sa,https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103B/NR0103ENS2010T14KvN,2026-11-29T21:25:08Z,d0d6d24df447bc6c43ed3ed97b26329f556131f389318206bdfb7dde9c43efd3,58568
+raw/scb/gdp_q_sa.json,se_scb_gdp_q_sa,https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103B/NR0103ENS2010T10SKv,2026-11-29T21:25:10Z,25fc52b9fe3e6463517902d0ad121b5d73599d72c5908057366fa1247f7e1295,9043
+raw/scb/aku_m.json,se_scb_aku_unemployment_m,https://api.scb.se/OV0104/v1/doris/en/ssd/AM/AM0401/AM0401A/AKURLBefM,2026-11-29T21:25:13Z,ca644500ac58e18604674b7ffbf7d6748bdc5cd56520ec27aa4f7bb34c5e9241,23158
+raw/scb/kpif_m.json,se_scb_kpif_m,https://api.scb.se/OV0104/v1/doris/en/ssd/PR/PR0101/PR0101G/KPIF2020,2026-11-29T21:25:14Z,f1a07812b0ec5fd2106ddfb77ccd2b58252497c379dac226e1c409ed39bd34cb,19065
+raw/sec/lly_revenues.json,glp1_lilly_revenue_q,https://data.sec.gov/api/xbrl/companyconcept/CIK0000059478/us-gaap/Revenues.json,2026-11-29T21:26:25Z,9573c5acc19a9e22694acb32f7a3c4b5771e4afa785b934862d4345ab32a926b,45043
+raw/sec/mcd_revenues.json,cmp_mcdonalds_revenue_q,https://data.sec.gov/api/xbrl/companyconcept/CIK0000063908/us-gaap/Revenues.json,2026-11-29T21:26:26Z,07a6fc814e434234c998d43edaafccee60af9939f4407e497b20a2a9d9f42e50,46667

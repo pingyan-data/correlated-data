@@ -22,15 +22,30 @@ Time window: 2018 to the latest available period. Monthly or quarterly where pos
 
 ## How to reproduce
 
-Status: inventory only. No data has been fetched yet.
+Status: first fetch. The data so far is SCB household consumption (quarterly, seasonally adjusted, six COICOP groups, current and fixed prices), GDP, unemployment and KPIF, plus Eli Lilly and McDonald's revenue from SEC. Everything else in `sources.yaml` is not fetched yet.
 
-The planned flow:
+Run from the repo root (Python 3, standard library only):
 
-1. A fetch script reads `sources.yaml` and downloads each `verified` source into `raw/`. It appends a row to `manifest.csv` with the UTC time, SHA-256 and size.
-2. A clean script turns each raw file into a tidy CSV in `clean/`.
-3. Anyone can check `raw/` against `manifest.csv` with `shasum -a 256`.
+```bash
+python3 -I scripts/fetch_scb.py
+```
 
-SEC EDGAR requests need a User-Agent with a contact email. Scripts will read it from the environment variable `SEC_CONTACT` and never store it in the repo. They will stay under SEC's limit of 10 requests per second.
+```bash
+SEC_CONTACT=you@example.com python3 -I scripts/fetch_sec.py
+```
+
+```bash
+python3 -I scripts/clean.py
+```
+
+1. The fetch scripts save each response unchanged in `raw/` and append a row to `manifest.csv` with the UTC time, SHA-256 and size.
+2. `clean.py` writes one tidy CSV per source in `clean/` (`date, series_id, value, unit, source_id`). It also writes `clean/series.csv`, with one row per `series_id`: title, unit, currency, price basis, frequency, seasonal adjustment and notes.
+3. `date` is the first day of the period (2019K1 becomes `2019-01-01`). `frequency` in `series.csv` gives the period length. Only periods from 2018 are kept.
+4. Anyone can check `raw/` against `manifest.csv` with `shasum -a 256`.
+
+SEC EDGAR requests need a User-Agent with a contact email. `fetch_sec.py` reads it from the environment variable `SEC_CONTACT` and never stores it in the repo. It stays under SEC's limit of 10 requests per second.
+
+SEC company revenue uses the latest-filed value for each period. Companies do not file Q4 on its own, so Q4 is the full year minus Q1 to Q3.
 
 ## Attribution and licence notes per source
 

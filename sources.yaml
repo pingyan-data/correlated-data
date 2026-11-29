@@ -807,7 +807,9 @@ series:
     (https://corporate.mcdonalds.com/corpmcd/our-stories/article/Q4-full-year-2025-results.html), which gives growth rates but
     no dollar totals: FY2025 consolidated revenues +4% and Q4 +10%. companyconcept us-gaap:Revenues gives FY2025 USD 26 885m vs
     FY2024 25 920m (+3.7%), and Q4 2025 7 008m vs Q4 2024 6 388m (+9.7%, Q4 derived as FY minus Q1-Q3), so both match.
-    FY values 2018-2025, USD m: 21 025, 21 077, 19 208, 23 223, 23 183, 25 494, 25 920, 26 885.
+    FY values 2018-2025, latest filed, USD m: 21 258, 21 364, 19 208, 23 223, 23 183, 25 494, 25 920, 26 885.
+    2018 and 2019 were restated in later 10-Ks (first filed as 21 025 and 21 077). The later filings refile
+    Q1-Q3 but not Q4, so clean.py derives Q4 from the latest full year.
     corporate.mcdonalds.com blocks automated fetches (403) but opens in a normal browser. Comparable sales not verified.
 
 - id: cmp_booking_revenue_q
