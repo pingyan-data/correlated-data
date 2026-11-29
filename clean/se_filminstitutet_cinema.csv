@@ -1,0 +1,17 @@
+date,series_id,value,unit,source_id
+2018-01-01,cinema_box_office,1941,SEK million,se_filminstitutet_cinema
+2019-01-01,cinema_box_office,1923,SEK million,se_filminstitutet_cinema
+2020-01-01,cinema_box_office,676,SEK million,se_filminstitutet_cinema
+2021-01-01,cinema_box_office,798,SEK million,se_filminstitutet_cinema
+2022-01-01,cinema_box_office,1389,SEK million,se_filminstitutet_cinema
+2023-01-01,cinema_box_office,1548,SEK million,se_filminstitutet_cinema
+2024-01-01,cinema_box_office,1421,SEK million,se_filminstitutet_cinema
+2025-01-01,cinema_box_office,1352,SEK million,se_filminstitutet_cinema
+2018-01-01,cinema_visits,16.4,million visits,se_filminstitutet_cinema
+2019-01-01,cinema_visits,15.9,million visits,se_filminstitutet_cinema
+2020-01-01,cinema_visits,5.7,million visits,se_filminstitutet_cinema
+2021-01-01,cinema_visits,6,million visits,se_filminstitutet_cinema
+2022-01-01,cinema_visits,10.4,million visits,se_filminstitutet_cinema
+2023-01-01,cinema_visits,11.2,million visits,se_filminstitutet_cinema
+2024-01-01,cinema_visits,10.3,million visits,se_filminstitutet_cinema
+2025-01-01,cinema_visits,9.8,million visits,se_filminstitutet_cinema

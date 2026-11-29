@@ -148,10 +148,100 @@ def clean_sec():
              f"SEC companyconcept us-gaap:Revenues. Latest-filed values. {len(derived)} Q4 values derived as full year minus Q1-Q3.")
 
 
+# ---------------------------------------------------------------- Svenska Spel (lotteries, business area Tur)
+# Read from the text of the interim and year-end reports (run scripts/pdf_to_text.py first).
+# Each report gives the quarter's value and, in brackets, the same quarter a year earlier.
+# The value kept for a quarter is the latest published one: the bracket figure in the next year's
+# report when it exists, otherwise the quarter's own report.
+NUM = r"(\d \d{3}|\d{1,3})"  # MSEK values here are below 10 000, written with a space before the last three digits
+
+
+def svs_text(key):
+    import re
+    t = (ROOT / "work" / "text" / "svenskaspel" / f"{key}.txt").read_text(encoding="utf-8")
+    return re.sub(r"\s+", " ", t.replace("­", "").replace("-\n", ""))
+
+
+def svs_tur(key):
+    """(value, prior-year value) in MSEK for the report's own quarter. Q4 for the year-end reports."""
+    import re
+    t = svs_text(key)
+    n = lambda s: int(s.replace(" ", ""))
+    # 1) the table "Nettospelintäkter per affärsområde koncern, MSEK" (used from the 2025 year-end report)
+    m = re.search(r"per affärsområde koncern, MSEK.{0,80}?Tur " + NUM + " " + NUM, t)
+    if m:
+        return n(m.group(1)), n(m.group(2)), "table"
+    m = re.search(r"per affärsområde koncern, MSEK Tur Sport & Casino " + " ".join([NUM] * 5)
+                  + " Vegas " + " ".join([NUM] * 5) + " Summa nettospelintäkter " + " ".join([NUM] * 5), t)
+    if m:  # Q3 2026: the Tur row is lost in the PDF text, so Tur = total - Sport & Casino - Vegas
+        g = [n(x) for x in m.groups()]
+        sc, vg, tot = g[0:5], g[5:10], g[10:15]
+        return tot[0] - sc[0] - vg[0], tot[1] - sc[1] - vg[1], "total minus Sport & Casino and Vegas"
+    # 2) the sentence "(Affärsområdet) Tur redovisade X MSEK (Y)": first one is the quarter
+    hits = re.findall(r"Tur redovisade " + NUM + r" MSEK \(" + NUM + r"\)", t)
+    if hits:
+        return n(hits[0][0]), n(hits[0][1]), "text"
+    return None
+
+
+def clean_svenskaspel():
+    keys = sorted(p.stem for p in (ROOT / "work" / "text" / "svenskaspel").glob("*.txt"))
+    if not keys:
+        print("skip svenskaspel: run scripts/pdf_to_text.py first")
+        return
+    quarter_of = lambda k: (int(k[:4]), 4 if k.endswith("fy") else int(k[-1]))
+    own, prior, how = {}, {}, {}
+    for k in keys:
+        r = svs_tur(k)
+        y, q = quarter_of(k)
+        if r is None:
+            print(f"svenskaspel {k}: Tur not found")
+            continue
+        own[(y, q)], prior[(y - 1, q)], how[(y, q)] = r
+    rows, revised = [], []
+    quarters = sorted(set(own) | {k for k in prior if k[0] >= int(START)})
+    for y, q in quarters:
+        if y < int(START):
+            continue
+        v = prior.get((y, q), own.get((y, q)))
+        if (y, q) in own and (y, q) in prior and own[(y, q)] != prior[(y, q)]:
+            revised.append(f"{y}Q{q} {own[(y, q)]}->{prior[(y, q)]}")
+        rows.append((f"{y}-{(q - 1) * 3 + 1:02d}-01", "svenskaspel_lotteries", v, "SEK million"))
+    write("se_svenskaspel_ngr_q", rows)
+    print(f"svenskaspel: {len(rows)} quarters; revised in a later report: {', '.join(revised) or 'none'}")
+    meta("svenskaspel_lotteries", "se_svenskaspel_ngr_q", "Svenska Spel lotteries (business area Tur), net gaming revenue",
+         "SEK million", "SEK", "current", "quarterly", "false",
+         "Net gaming revenue = stakes minus winnings. Tur = Triss, Lotto, Eurojackpot and other lotteries. "
+         "Latest published value per quarter. Q3 2026 = total minus Sport & Casino and Vegas (Tur row unreadable in the PDF text).")
+
+
+# ---------------------------------------------------------------- Filminstitutet (cinema, all Swedish cinemas, FKB data)
+# Transcribed by hand from chart labels in Filmåret i siffror 2025 (raw/filminstitutet/filmaret-i-siffror-2025.pdf),
+# page 5 "Totala biobesök (miljoner)" and page 17 "Totala bruttobiljettintäkter på bio för film 2018-2025" (MSEK).
+# Source line on both charts: Filmägarnas kontrollbyrå. The 2025 report is the latest; it revises 2018 box office
+# (1 909 -> 1 941) and 2021 (803 -> 798) compared with the 2024 report.
+CINEMA_VISITS_M = {2018: 16.4, 2019: 15.9, 2020: 5.7, 2021: 6.0, 2022: 10.4, 2023: 11.2, 2024: 10.3, 2025: 9.8}
+CINEMA_BOX_MSEK = {2018: 1941, 2019: 1923, 2020: 676, 2021: 798, 2022: 1389, 2023: 1548, 2024: 1421, 2025: 1352}
+
+
+def clean_filminstitutet():
+    rows = [(f"{y}-01-01", "cinema_visits", v, "million visits") for y, v in CINEMA_VISITS_M.items()]
+    rows += [(f"{y}-01-01", "cinema_box_office", v, "SEK million") for y, v in CINEMA_BOX_MSEK.items()]
+    write("se_filminstitutet_cinema", rows)
+    note = ("All Swedish cinemas, ticket data from Filmägarnas Kontrollbyrå (FKB) as published by Filminstitutet. "
+            "Transcribed from chart labels in Filmåret i siffror 2025, pages 5 and 17.")
+    meta("cinema_visits", "se_filminstitutet_cinema", "Cinema visits in Sweden", "million visits", "", "physical",
+         "annual", "false", note)
+    meta("cinema_box_office", "se_filminstitutet_cinema", "Cinema box office in Sweden (gross ticket revenue)",
+         "SEK million", "SEK", "current", "annual", "false", note)
+
+
 def main():
     CLEAN.mkdir(exist_ok=True)
     clean_scb()
     clean_sec()
+    clean_svenskaspel()
+    clean_filminstitutet()
     with (CLEAN / "series.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["series_id", "source_id", "title", "unit", "currency", "price_basis", "frequency",

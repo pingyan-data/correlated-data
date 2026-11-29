@@ -1,0 +1,4 @@
+work/
+.DS_Store
+# Downloaded PDFs stay local (141 MB); manifest.csv has URL, SHA-256 and size, and scripts/fetch_pdfs.py downloads them again.
+raw/**/*.pdf

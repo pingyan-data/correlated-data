@@ -255,24 +255,60 @@ series:
   notes: Starts 2023, so it does not cover 2018-2022. Annual tables in the same folder (e.g. FPB_LAN.Px) also cover 2023-2025 only.
 
 - id: se_filminstitutet_cinema
-  title: Cinema admissions and box office (Filmåret i siffror / monthly cinema reports)
-  publisher: Svenska Filminstitutet
+  title: Cinema visits and gross box office in Sweden (Filmåret i siffror)
+  publisher: Svenska Filminstitutet (data from Filmägarnas Kontrollbyrå, FKB)
   url: https://www.filminstitutet.se/sv/fa-kunskap-om-film/analys-och-statistik/filmaret-i-siffror/
   access: pdf
-  table_id: not verified
-  geography: Sweden
-  frequency: not verified (monthly reports page exists at /sv/fa-kunskap-om-film/analys-och-statistik/publikationer/manadsrapporter/)
-  earliest_period: not verified
-  latest_period: not verified
-  unit: not verified
-  currency: SEK (if box office present; not verified)
-  price_basis: not verified
+  table_id: "Filmåret i siffror 2025, p. 5 'Totala biobesök (miljoner) ... 2016-2025' and p. 17 'Totala bruttobiljettintäkter på bio för film 2018-2025'"
+  geography: Sweden (all cinemas)
+  frequency: annual
+  earliest_period: 2018 (the 2025 charts start 2016 for visits and 2018 for box office)
+  latest_period: 2025
+  unit: million visits; SEK million
+  currency: SEK
+  price_basis: physical (visits); current (box office)
   seasonally_adjusted: false
-  known_breaks: not verified
-  terms: not verified (robots.txt returns 404)
-  reliability: other (government foundation)
-  status: partly verified
-  notes: The pages load, but the fetch only returned site navigation, so contents were not read. This is the most likely source for 2018-2022 cinema visits and box office.
+  known_breaks: >
+    Later reports revise earlier years (box office 2018 was 1 909 MSEK in the 2024 report and 1 941 in the 2025 report;
+    2021 was 803, now 798). Visits are rounded to 0.1 million in the 2025 chart. Exact counts for 2017-2021 appear in the
+    2019-2021 reports (e.g. 2018 16 363 368, 2020 5 666 014).
+  terms: not stated (robots.txt returns 404)
+  reliability: official statistics (government foundation compiling FKB ticket data; not Sveriges officiella statistik)
+  status: verified
+  notes: >
+    Monthly cinema reports stop in 2016. Monthly visits from 2023 exist at Kulturanalys (se_kulturanalys_cinema_m).
+    Figures are transcribed by hand from chart labels (the PDF text loses the year order) into scripts/clean.py.
+    FKB itself publishes nothing on fkb.se (only contact details). Filmstaden publishes no figures, and it is not the
+    only chain (filmstaden.se describes Svenska Bio as Sweden's second-largest chain).
+
+- id: se_svenskaspel_ngr_q
+  title: Svenska Spel net gaming revenue by business area (Tur = lotteries), quarterly
+  publisher: AB Svenska Spel (state-owned)
+  url: https://om.svenskaspel.se/om-oss/bolagsstyrning/finansiell-information-och-hallbarhetsredovisning/
+  access: pdf
+  table_id: "Interim reports Q1-Q3 and year-end report (bokslutskommuniké): 'Nettospelintäkter per affärsområde'"
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: 2010 (reports listed from 2010; fetched from 2018Q1)
+  latest_period: 2026Q3
+  unit: SEK million
+  currency: SEK
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Business areas changed over time (Casino Cosmopol, closed and reported as discontinued from 2025; Vegas).
+    The group total was restated in 2025 without Casino Cosmopol, so only Tur (lotteries) is kept for now.
+    Tur values revised in a later report: 2019Q1 only (1 099 -> 1 098).
+  terms: Site footer says it is protected by copyright law (upphovsrättslagen 1960:729). robots.txt does not block /wp-content/uploads/.
+  reliability: company report (year-end figures from audited annual report)
+  status: verified
+  notes: >
+    Net gaming revenue = stakes minus winnings. Tur covers Triss, Lotto, Eurojackpot and other lotteries.
+    Quarterly sums match the full-year Tur figure in each year-end report 2018-2025 (2022 off by 1 MSEK, rounding).
+    Parsed from report text ("Tur redovisade X MSEK (Y)") and, from the 2025 year-end report, the note table.
+    Q3 2026 Tur = total minus Sport & Casino and Vegas, because the PDF text loses the Tur row; the same calculation
+    for Q3 2025 gives 1 307, the reported figure. Svenska Spel says it has about four million customers (no exact count found).
+    Svenska Spel is one company; the whole licensed market is in se_spelinspektionen_turnover_q.
 
 - id: se_tobacco_volume
   title: Official Swedish tobacco sales/consumption volume series

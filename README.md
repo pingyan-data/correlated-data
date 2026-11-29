@@ -15,14 +15,21 @@ Time window: 2018 to the latest available period. Monthly or quarterly where pos
 | Path | Contents |
 |---|---|
 | `sources.yaml` | One entry per series: where it comes from, what it measures, coverage, status |
-| `raw/` | Original files exactly as downloaded. Never edited. |
+| `raw/` | Original files exactly as downloaded. Never edited. PDFs stay local and are not committed (see below). |
 | `clean/` | Tidy CSVs: `date, series_id, value, unit, source_id` |
 | `scripts/` | Fetch and clean scripts |
 | `manifest.csv` | One row per raw file: `file, source_id, source_url, fetched_at_utc, sha256, bytes` |
 
 ## How to reproduce
 
-Status: first fetch. The data so far is SCB household consumption (quarterly, seasonally adjusted, six COICOP groups, current and fixed prices), GDP, unemployment and KPIF, plus Eli Lilly and McDonald's revenue from SEC. Everything else in `sources.yaml` is not fetched yet.
+Status: the data so far is:
+
+- SCB household consumption (quarterly, seasonally adjusted, six COICOP groups, current and fixed prices), GDP, unemployment and KPIF.
+- Eli Lilly and McDonald's revenue, from SEC.
+- Svenska Spel lotteries (business area Tur), quarterly, from its interim reports.
+- Cinema visits and box office in Sweden, annual, from Filminstitutet (FKB ticket data).
+
+Everything else in `sources.yaml` is not fetched yet.
 
 Run from the repo root (Python 3, standard library only):
 
@@ -35,8 +42,18 @@ SEC_CONTACT=you@example.com python3 -I scripts/fetch_sec.py
 ```
 
 ```bash
+python3 -I scripts/fetch_pdfs.py
+```
+
+```bash
+python3 -I scripts/pdf_to_text.py
+```
+
+```bash
 python3 -I scripts/clean.py
 ```
+
+`fetch_pdfs.py` downloads the Svenska Spel reports and Filminstitutet yearbooks into `raw/`. The PDFs are not committed because they total about 141 MB. `manifest.csv` records each file's URL, SHA-256 and size, so a fresh download can be checked against it. `pdf_to_text.py` extracts their text into `work/` (not committed) using macOS PDFKit, so that step needs a Mac with Swift. Cinema figures are typed in by hand from chart labels in `clean.py`, with file and page cited, because the PDF text loses the year order.
 
 1. The fetch scripts save each response unchanged in `raw/` and append a row to `manifest.csv` with the UTC time, SHA-256 and size.
 2. `clean.py` writes one tidy CSV per source in `clean/` (`date, series_id, value, unit, source_id`). It also writes `clean/series.csv`, with one row per `series_id`: title, unit, currency, price basis, frequency, seasonal adjustment and notes.
@@ -55,7 +72,8 @@ SEC company revenue uses the latest-filed value for each period. Companies do no
 | Sveriges Riksbank, SWEA API | Free of charge, rate-limited per IP. Reuse licence not stated. |
 | Konjunkturinstitutet, statistik.konj.se | Official statistics. Terms not verified. |
 | Myndigheten för kulturanalys | Page says official statistics are free to use. Status of the film tables not stated. |
-| Svenska Filminstitutet | Not verified. |
+| Svenska Filminstitutet | No terms stated (robots.txt returns 404). Charts credit Filmägarnas Kontrollbyrå. Cite "Source: Filminstitutet, Filmåret i siffror; data from Filmägarnas Kontrollbyrå". |
+| Svenska Spel | Site footer says it is protected by copyright law (upphovsrättslagen). Figures are cited to the specific report. |
 | Spelinspektionen | No terms on the statistics page. robots.txt allows all. |
 | Tillväxtverket | Official statistics. Terms not verified. |
 | Systembolaget | **Restrictive.** Terms allow copying for private use only and forbid automated tools for providing information about alcoholic beverages. Not fetched until the owner decides. |
