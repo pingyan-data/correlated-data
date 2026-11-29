@@ -1,0 +1,873 @@
+# Source inventory for the "Correlated" section of data5pm.com (/correlated/).
+# One entry per series. Checked 2026-11-29. Nothing has been downloaded yet.
+# "not verified" means the page or figure could not be confirmed; nothing here is guessed.
+# SCB PxWebApi v1 base: https://api.scb.se/OV0104/v1/doris/en/ssd/
+# SEC base: https://data.sec.gov/ (submissions + companyfacts; User-Agent must carry a contact email)
+
+series:
+
+# ---------------------------------------------------------------- Sweden: backbone (SCB)
+
+- id: se_scb_hcons_q_coicop
+  title: Household consumption expenditure by purpose (COICOP 2018), quarterly, not seasonally adjusted
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103A/NR0103ENS2010T02KvN
+  access: api
+  table_id: NR0103ENS2010T02KvN
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: 1980K1 (use from 2018K1)
+  latest_period: 2026K3
+  unit: SEK million; volume change in percent
+  currency: SEK
+  price_basis: current and fixed (ContentsCode 0000079J current prices; 0000079H constant prices reference year 2025; 0000079K volume change vs same period previous year)
+  seasonally_adjusted: false
+  known_breaks: COICOP 2018 structure (division 08 is "information and communication", 13 divisions). The COICOP 1999 tables you mentioned (ending 2023K4) were not found in this pass.
+  terms: SCB open data, CC BY 4.0 (from SCB's general open-data policy; licence page not re-checked in this pass)
+  reliability: official statistics
+  status: verified
+  notes: >
+    Quarterly breakdown is division level only (variable Andamal, 19 values):
+    CP02 alcoholic beverages, tobacco and narcotics (alcohol and tobacco NOT separate);
+    CP03 clothing and footwear (NOT separate); CP08 information and communication;
+    CP09 recreation, sport and culture (games of chance, cultural services, package holidays NOT separate);
+    CP11 restaurants and accommodation services (NOT separate); S14 household total consumption expenditure;
+    plus CP15/CP16 and S15, S14S15. For sub-levels use the annual table se_scb_hcons_a_coicop_detail.
+
+- id: se_scb_hcons_q_coicop_sa
+  title: Household consumption expenditure by purpose (COICOP 2018), quarterly, seasonally adjusted
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103B/NR0103ENS2010T14KvN
+  access: api
+  table_id: NR0103ENS2010T14KvN
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: 1981K1 (use from 2018K1)
+  latest_period: 2026K3
+  unit: SEK million; volume change in percent
+  currency: SEK
+  price_basis: current and fixed (0000079O SA current prices; 0000079L SA constant prices ref. 2025; 0000079M SA volume change vs previous period)
+  seasonally_adjusted: true
+  known_breaks: as se_scb_hcons_q_coicop
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Same 19 purpose codes as the unadjusted table (division level only).
+
+- id: se_scb_hcons_a_coicop_detail
+  title: Household consumption expenditure by purpose (COICOP 2018), annual, detailed
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103E/NR0103ENS2010T03NAN
+  access: api
+  table_id: NR0103ENS2010T03NAN
+  geography: Sweden
+  frequency: annual
+  earliest_period: 1950 (use from 2018)
+  latest_period: 2024
+  unit: SEK million; percent
+  currency: SEK
+  price_basis: current and fixed (000007EJ current prices; 000007EI constant prices reference year 2020; 000007EK price change %; 000007EL volume change %)
+  seasonally_adjusted: false
+  known_breaks: Constant-price reference year here is 2020, the quarterly tables use 2025. Do not mix levels across tables.
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: >
+    Annual only, because the quarterly tables stop at division level. Codes found (variable AndamalCOICOP, 154 values):
+    CP021 alcoholic beverages (CP0211 spirits, CP0212 wine, CP0213 beer with CP02131/CP02132, CP0219 other);
+    CP023 tobacco; CP031 clothing; CP032 footwear; CP1111 restaurants, cafés and the like;
+    CP112 accommodation services; CP098 package holidays; CP081 information and communication equipment;
+    CP0911 photographic/cinematographic equipment; CP0952 audiovisual media; CP096 cultural services
+    (no cinema split below 09.6); CP0947 games of chance; S14 household total consumption expenditure.
+
+- id: se_scb_hcons_m_indicator
+  title: Household consumption indicator by purpose (COICOP), monthly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/HE/HE0203/HE0203HK/HE0203KIndCoicopM
+  access: api
+  table_id: HE0203KIndCoicopM
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 2019M01
+  latest_period: 2026M10
+  unit: SEK million; percent
+  currency: SEK
+  price_basis: current and fixed (000008R6 current; 000008R5 constant ref. 2025; 000008R8 SA current; 000008R7 SA constant; 000008RA / 000008PL SA volume changes)
+  seasonally_adjusted: both available
+  known_breaks: Starts 2019M01, so no 2018 months. Weekly (HE0203KIndCoicopV) and daily (HE0203KIndCoicopD) versions also exist from 2019.
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Division level only (CP01-CP13 plus TOTex1012 = total excl. 10 and 12). Same aggregation limits as the quarterly NA table.
+
+- id: se_scb_hcons_m_indicator_old
+  title: Monthly indicator for household consumption, 2021=100 (older table, no longer updated)
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/HE/HE0203/HE0203UE/HushKonIndN
+  access: api
+  table_id: HushKonIndN
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 2000M01 (use from 2018M01)
+  latest_period: 2026M03
+  unit: index 2021=100 (as titled)
+  currency: SEK
+  price_basis: current and fixed (000008T4 current; 000008T2 fixed; 000008T3 fixed WDA; 000008T5 SA fixed WDA; 000008T6 trend)
+  seasonally_adjusted: both available
+  known_breaks: SCB lists it under "Older tables, not updated". Last month 2026M03.
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Only source found covering 2018 months. Own grouping, not COICOP. Includes BEK (retail trade, clothing and footwear), RES (restaurants, cafes, hotels and other accommodation), REK (recreation and culture), HTK (total).
+
+- id: se_scb_retail_m
+  title: Retail sale index by industry (SNI 2007 / NACE Rev. 2), monthly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/HA/HA0101/HA0101B/DetOms07N
+  access: api
+  table_id: DetOms07N
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 1991M01 (use from 2018M01)
+  latest_period: 2026M09
+  unit: index 2021=100; percent
+  currency: SEK (index)
+  price_basis: current and fixed (000006VV current; 000006VS constant; 000006VT constant WDA; 000006VX SA+WDA constant; 000006VU trend; 000006VY/000006VZ changes)
+  seasonally_adjusted: both available (SA only for constant prices)
+  known_breaks: not verified
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: >
+    Relevant codes: 47.71 clothing stores; 47.72 shoe and leather goods shops; 47.71-47.72 combined;
+    47.4 ICT equipment stores (electronics); 47.2 food/beverages/tobacco specialised stores and
+    47.2exkl47.25 (excl. state liquor stores), so Systembolaget (47.25) is only available as a difference.
+    No separate tobacco-shop code (47.26) in this table. 47.91 mail order/internet.
+
+- id: se_scb_services_turnover_m
+  title: Turnover index for the service sector by industry (SNI 2007), monthly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/HA/HA0101/HA0101B/DivtjansterM07X
+  access: api
+  table_id: DivtjansterM07X
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 2000M01 (use from 2018M01)
+  latest_period: 2026M09
+  unit: index 2021=100
+  currency: SEK (index)
+  price_basis: current and fixed (HA0101AA current; HA0101AB current WDA; HA0101AC volume; HA0101AD volume WDA; HA0101AE/AF y/y)
+  seasonally_adjusted: false (no SA content code; working-day adjusted only)
+  known_breaks: not verified
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: >
+    Supply-side (company turnover, includes business and foreign customers), not household spending.
+    Relevant codes: 56 restaurants/catering/bars; 55 hotels and other accommodation; 55-56 combined;
+    92 gambling and betting; 59 motion picture/video/TV/sound (cinemas not separate);
+    79 travel agencies and tour operators.
+
+# ---------------------------------------------------------------- Sweden: categories
+
+- id: se_spelinspektionen_turnover_q
+  title: Gambling market turnover per quarter (Swedish licensed operators)
+  publisher: Spelinspektionen (Swedish Gambling Authority)
+  url: https://www.spelinspektionen.se/en/contact-us/statistics/
+  access: excel
+  table_id: omsattning-spelmarknaden-per-kvartal.xlsx (https://www.spelinspektionen.se/globalassets/dokument/statistik/omsattning-spelmarknaden-per-kvartal.xlsx)
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: not verified (file not opened)
+  latest_period: not verified (file Last-Modified 2026-08-26)
+  unit: SEK million (page headline is gross gaming revenue; file content not verified)
+  currency: SEK
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Re-regulation 1 Jan 2019 (licensing system). The statistics page says nothing about 2018 or pre-2019 comparability.
+    Whether the file contains 2018 or a licence-type breakdown is not verified.
+  terms: not stated on the page. robots.txt allows all.
+  reliability: official statistics (government authority; official-statistics status not stated on page)
+  status: partly verified
+  notes: The page's headline figure (2024) is GGR SEK 27 848 million for licensed operators. A HEAD request confirmed the file exists (15 801 bytes, xlsx). Open it in the fetch step to record columns.
+
+- id: se_systembolaget_sales
+  title: Systembolaget sales statistics by product group
+  publisher: Systembolaget AB
+  url: https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/
+  access: excel
+  table_id: "Försäljning per varugrupp 2006-2025Q1 (zip); Power BI report from 2025-07-01"
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: 2006 (legacy zip, use from 2018Q1)
+  latest_period: 2025Q1 in legacy zip; Power BI period range not stated
+  unit: thousand litres (Försäljningsvolym); packages (Försäljningskvantitet); litres pure alcohol
+  currency: SEK (company turnover only; product-group SEK not stated)
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: Quarterly reports replaced by a Power BI report from 2025-07-01, so continuity after 2025Q1 is not verified.
+  terms: >
+    BLOCKER. Allmänna villkor clause 5 allows copying for private use only, not commercial or business purposes.
+    Clause 6 forbids automated tools for providing information about alcoholic beverages. Needs Ping's decision before any fetch.
+  reliability: company report (state retail monopoly)
+  status: partly verified
+  notes: Covers only Systembolaget retail. Excludes restaurants, travel imports, private imports and smuggling.
+
+- id: se_can_alcohol_total_a
+  title: Total alcohol consumption per capita (registered + unregistered), annual
+  publisher: CAN (Centralförbundet för alkohol- och narkotikaupplysning)
+  url: https://www.can.se/fakta/alkohol/
+  access: html
+  table_id: not verified (no downloadable series found; figures in fact-sheet text citing CAN rapport 184)
+  geography: Sweden
+  frequency: annual
+  earliest_period: not verified as a series
+  latest_period: not verified (fact sheet's latest total figure is 2018)
+  unit: litres pure alcohol per person aged 15+
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: not stated
+  reliability: other (research organisation)
+  status: partly verified
+  notes: Annual context only. A 2018+ series would come from CAN reports (e.g. "Alkoholkonsumtionen i Sverige"). Those reports were not opened.
+
+- id: se_kulturanalys_cinema_m
+  title: Film på bio - cinema visits, films and screenings by month
+  publisher: Myndigheten för kulturanalys
+  url: https://statistik.kulturanalys.se/api/v1/sv/Statistikdatabas/Film%20p%C3%A5%20bio/Annan%20statistik/FPB_MNTH.Px
+  access: api
+  table_id: FPB_MNTH.Px
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 2023M01
+  latest_period: 2025M12
+  unit: visits (besök); screenings; unique films
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: New statistics area. Agency says there is no earlier official film statistics. No box office (SEK) in this table.
+  terms: official statistics free to use per kulturanalys.se/statistik; whether this table is official statistics is not stated
+  reliability: official statistics (government agency)
+  status: verified
+  notes: Starts 2023, so it does not cover 2018-2022. Annual tables in the same folder (e.g. FPB_LAN.Px) also cover 2023-2025 only.
+
+- id: se_filminstitutet_cinema
+  title: Cinema admissions and box office (Filmåret i siffror / monthly cinema reports)
+  publisher: Svenska Filminstitutet
+  url: https://www.filminstitutet.se/sv/fa-kunskap-om-film/analys-och-statistik/filmaret-i-siffror/
+  access: pdf
+  table_id: not verified
+  geography: Sweden
+  frequency: not verified (monthly reports page exists at /sv/fa-kunskap-om-film/analys-och-statistik/publikationer/manadsrapporter/)
+  earliest_period: not verified
+  latest_period: not verified
+  unit: not verified
+  currency: SEK (if box office present; not verified)
+  price_basis: not verified
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: not verified (robots.txt returns 404)
+  reliability: other (government foundation)
+  status: partly verified
+  notes: The pages load, but the fetch only returned site navigation, so contents were not read. This is the most likely source for 2018-2022 cinema visits and box office.
+
+- id: se_tobacco_volume
+  title: Official Swedish tobacco sales/consumption volume series
+  publisher: not found (Skatteverket, Folkhälsomyndigheten, CAN checked)
+  url: https://www.can.se/fakta/tobaks-och-nikotinprodukter/
+  access: html
+  table_id: not found
+  geography: Sweden
+  frequency: not found
+  earliest_period: not found
+  latest_period: not found
+  unit: not found
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: not applicable
+  terms: not applicable
+  reliability: other
+  status: not found
+  notes: >
+    No volume series found. Skatteverket's punktskatter statistics URL returned 404, and the homepage has no link.
+    The FoHM statistics pages show no tobacco series. CAN publishes prevalence only (% daily smokers and snus users).
+    Fallback: tobacco spending in SEK from se_scb_hcons_a_coicop_detail (CP023, annual).
+
+- id: se_scb_guestnights_m_to2021
+  title: Nights spent by country of residence and type of establishment, monthly (SCB, discontinued)
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/NV/NV1701/NV1701B/NV1701T9NM
+  access: api
+  table_id: NV1701T9NM
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 1978M01 (use from 2018M01)
+  latest_period: 2021M12
+  unit: nights
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: Ends 2021M12. Tillväxtverket publishes from 2022 (se_tillvaxtverket_guestnights_m). Continuity not verified.
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Variables not listed in this pass, only the title and period.
+
+- id: se_tillvaxtverket_guestnights_m
+  title: Accommodation statistics - guest nights (gästnätter), monthly
+  publisher: Tillväxtverket
+  url: https://tillvaxtverket.se/tillvaxtverket/statistikochanalys/statistikomturism/inkvartering.2004.html
+  access: not verified (statistics portal https://tillvaxtdata.tillvaxtverket.se/statistikportal is JavaScript-driven)
+  table_id: not verified
+  geography: Sweden (down to municipality)
+  frequency: monthly
+  earliest_period: not verified
+  latest_period: not verified (final 2025 data published 2026-03-26)
+  unit: nights
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: >
+    Foreign guest nights under-reported in 2024 (booking-system problems, per Tillväxtverket).
+    Hostels (vandrarhem) fell sharply in 2025. Airbnb, Booking.com and Expedia are not included.
+    Preliminary figures are revised until March of the following year.
+  terms: not verified. robots.txt does not block the statistics pages.
+  reliability: official statistics (Sveriges officiella statistik, per page)
+  status: partly verified
+  notes: Covers hotels, holiday villages, hostels, campsites and commercial letting of private cottages and flats.
+
+# ---------------------------------------------------------------- Sweden: downturn markers
+
+- id: se_scb_gdp_q_sa
+  title: GDP expenditure approach, seasonally adjusted, quarterly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/NR/NR0103/NR0103B/NR0103ENS2010T10SKv
+  access: api
+  table_id: NR0103ENS2010T10SKv
+  geography: Sweden
+  frequency: quarterly
+  earliest_period: 1981K1 (use from 2018K1)
+  latest_period: 2026K3
+  unit: SEK million; percent
+  currency: SEK
+  price_basis: current and fixed (NR0103CG SA current; NR0103CE SA constant ref. 2025; NR0103CF SA volume change q/q)
+  seasonally_adjusted: true
+  known_breaks: not verified
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Use Anvandningstyp BNPM (GDP at market prices). KEHUS is household consumption excluding NPISH.
+
+- id: se_scb_aku_unemployment_m
+  title: Labour Force Survey (AKU/LFS) unemployment rate 15-74, monthly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/AM/AM0401/AM0401A/AKURLBefM
+  access: api
+  table_id: AKURLBefM
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 2001M01 (use from 2018M01)
+  latest_period: 2026M10
+  unit: percent
+  currency: none
+  price_basis: not applicable
+  seasonally_adjusted: both available (TypData SR_DATA = seasonally adjusted; TC_DATA = SA and smoothed; O_DATA = not adjusted)
+  known_breaks: not verified (LFS had a redesign in 2021; not checked in this pass)
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: Arbetskraftstillh ALÖSP (unemployment rate %), Kon 1+2, Alder tot15-74.
+
+- id: se_scb_kpif_m
+  title: CPIF (KPIF), 2020=100, monthly
+  publisher: Statistics Sweden (SCB)
+  url: https://api.scb.se/OV0104/v1/doris/en/ssd/PR/PR0101/PR0101G/KPIF2020
+  access: api
+  table_id: KPIF2020
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 1987M01 (use from 2018M01)
+  latest_period: 2026M10
+  unit: index 2020=100; percent
+  currency: none
+  price_basis: not applicable
+  seasonally_adjusted: false
+  known_breaks: Old 1987=100 table (KPIF) not updated after 2025M12. Use KPIF2020.
+  terms: SCB open data, CC BY 4.0 (licence page not re-checked)
+  reliability: official statistics
+  status: verified
+  notes: ContentsCode 000007ZN index, 000007ZO monthly change, 000007ZM annual change. A COICOP breakdown exists in KPIF2020COICOPM (all levels), which can deflate category series.
+
+- id: se_riksbank_policy_rate
+  title: Riksbank policy rate
+  publisher: Sveriges Riksbank
+  url: https://api.riksbank.se/swea/v1/Series
+  access: api
+  table_id: SECBREPOEFF
+  geography: Sweden
+  frequency: daily observations (change dates); frequency field not in series listing
+  earliest_period: 1994-06-01
+  latest_period: 2026-11-27
+  unit: percent
+  currency: none
+  price_basis: not applicable
+  seasonally_adjusted: false
+  known_breaks: Called the repo rate until 8 June 2022 (same series).
+  terms: API free of charge; calls per IP are rate-limited (register in API portal for more). Reuse licence not stated.
+  reliability: official statistics (central bank)
+  status: verified
+  notes: Related series SECBDEPOEFF (deposit), SECBLENDEFF (lending).
+
+- id: se_ki_household_confidence_m
+  title: Household confidence indicator (Konfidensindikator hushåll), Economic Tendency Survey
+  publisher: Konjunkturinstitutet (NIER)
+  url: https://statistik.konj.se/PxWeb/api/v1/sv/KonjBar/hushall/indikatorhus.px
+  access: api
+  table_id: KonjBar/hushall/indikatorhus.px
+  geography: Sweden
+  frequency: monthly
+  earliest_period: 1996M01 (use from 2018M01)
+  latest_period: 2026M11
+  unit: index (balance-based indicator; exact scaling not verified)
+  currency: none
+  price_basis: not applicable
+  seasonally_adjusted: not verified for this table (the question-level table hushall.px offers O/S/T = unadjusted/SA/SA smoothed)
+  known_breaks: not verified
+  terms: not verified (www.konj.se robots.txt allows all; statistik.konj.se robots.txt returns 404)
+  reliability: official statistics (part of Sveriges officiella statistik per konj.se)
+  status: partly verified
+  notes: Indikator bhuscon, Grupp 100 (Alla). Also bhusmakro / bhusmikro.
+
+# ---------------------------------------------------------------- Global: GLP-1
+
+- id: glp1_novo_product_sales_q
+  title: Novo Nordisk sales by product (Ozempic, Wegovy injectable, Wegovy pill, Ozempic pill / Rybelsus), quarterly
+  publisher: Novo Nordisk A/S
+  url: https://www.novonordisk.com/investors/financial-results.html
+  access: excel
+  table_id: "Quarterly financial workbook, sheets 'Adjusted sales - Q' and 'Sales IFRS reconciliation - Q' (e.g. Q3-2026-financial-workbook.xlsx)"
+  geography: global (with area split in workbook)
+  frequency: quarterly
+  earliest_period: Q1 2021 workbook is the earliest listed on the page; 2018-2020 quarters not verified (may exist as comparatives or in 6-K / annual reports)
+  latest_period: Q3 2026
+  unit: DKK million
+  currency: DKK
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Workbook now reports "adjusted sales" alongside IFRS sales. Q1 2026 included a full reversal of a USD 4.2bn
+    (DKK 26.8bn) 340B provision in sales deductions, which distorts IFRS sales.
+    Rybelsus is now labelled "Ozempic pill / Rybelsus". Wegovy is split into injectable and pill.
+    Free cash flow definition restated from Q1 2026.
+  terms: not stated. robots.txt has no Disallow rules.
+  reliability: company report (interim reports unaudited; annual 20-F audited)
+  status: partly verified
+  notes: SEC CIK0000353278 files 20-F (FYE 1231) and 6-K. In companyfacts, ifrs-full:Revenue (DKK) is annual only (2018-2025), and product lines are not there.
+
+- id: glp1_lilly_revenue_q
+  title: Eli Lilly revenue (total) and product revenue (Mounjaro, Zepbound), quarterly
+  publisher: Eli Lilly and Company
+  url: https://data.sec.gov/submissions/CIK0000059478.json
+  access: api
+  table_id: "Total: SEC companyconcept us-gaap:Revenues. Products: 'Selected Revenue Highlights' table in the earnings-release exhibit of each Item 2.02 8-K (e.g. 0000059478-26-000008, q425lillysalesandearningsp.htm)"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018Q1 for total revenue; Mounjaro / Zepbound from launch (start quarter not yet read)
+  latest_period: 2026Q3
+  unit: USD million
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    2018 total revenue in the latest filings is USD 21 493m, which looks restated (Elanco animal health was
+    divested in 2019, so later filings show 2018 without it). Not verified in filing text. Use the latest-filed values for a consistent series.
+  terms: SEC data public domain (US government); fair-access policy max 10 requests/s with contact User-Agent
+  reliability: audited filing (10-K) / company report (10-Q, 8-K earnings release)
+  status: verified
+  notes: >
+    Cross-checked 2026-11-29. The Q4 2025 8-K earnings release states Q4 2025 revenue USD 19 292m and FY2025
+    USD 65 179m (FY2024 45 043m). This matches companyconcept (FY 65 179m; Q4 derived as FY minus Q1-Q3 = 19 291m, a rounding
+    difference). The same release shows Mounjaro Q4 7 409m / FY 22 965m and Zepbound Q4 4 261m / FY 13 542m.
+    investor.lilly.com blocks automated fetches (403) but opens in a normal browser. It lists a quarterly
+    "financial workbook" for every quarter from 2018. Its PDFs are served as downloads. Use the SEC 8-K exhibits for scripted access.
+
+# ---------------------------------------------------------------- Global: gambling
+
+- id: gamb_flutter_revenue_q
+  title: Flutter Entertainment revenue, quarterly
+  publisher: Flutter Entertainment plc
+  url: https://www.flutter.com/investors/
+  access: api
+  table_id: "SEC CIK0001635327 companyfacts us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"
+  geography: global
+  frequency: quarterly (SEC 10-Q from 2024); before 2024 not verified
+  earliest_period: 2022-12-31 period end in SEC XBRL; 2018-2022 not verified (would need Flutter's own pre-2024 reports)
+  latest_period: 2026Q3
+  unit: USD
+  currency: USD (SEC filings); earlier reporting currency not verified
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    First 10-K filed 2024-03-26. The same CIK has 40-F filings 2016-2020 (USD), which look like The Stars Group's
+    (acquired by Flutter). Not verified, and not Flutter's own history. The IR page lists a "Recast 2024 KPI pack".
+  terms: SEC data public domain
+  reliability: audited filing
+  status: partly verified
+  notes: The IR page lists quarterly KPI packs (xlsx) from Q2 2024. Pages 2-3 of the results list were not read.
+
+- id: gamb_entain_revenue_h
+  title: Entain revenue and net gaming revenue (NGR), annual / half-yearly
+  publisher: Entain plc
+  url: https://www.entaingroup.com/news-insights/latest-news/2026/2025-full-year-results/
+  access: html
+  table_id: "Results table on each full-year / interim results page (Results centre https://www.entaingroup.com/investor-relations/results-centre/); H1 2026 also has an additional-data xlsx"
+  geography: global (excludes BetMGM, a 50% JV, from reported revenue)
+  frequency: half-yearly (interim + full-year results); Q1/Q3 trading updates report growth rates
+  earliest_period: not verified (results centre filters 2023-2026 plus an Archive)
+  latest_period: H1 2026 results; Q3 2026 trading update
+  unit: GBP million
+  currency: GBP
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Headline "Total Group NGR" includes a 50% share of BetMGM. Reported "Revenue" and "Net gaming revenue (NGR)"
+    in the results table do not. Use the table lines for consistency. 2025 had an impairment linked to UK gambling tax increases (profit, not revenue).
+  terms: not verified
+  reliability: company report (annual report audited; not an SEC filer)
+  status: partly verified
+  notes: >
+    Checked 2026-11-29. FY2025 results page shows revenue GBP 5 259.4m (2024: 5 089.2m) and NGR GBP 5 325.4m (2024: 5 161.9m).
+    The FY2024 results page shows the same 2024 figures (revenue 5 089.2m, NGR 5 161.9m; 2023 revenue 4 769.6m).
+    So it is consistent across two reports, but there is no independent filing to cross-check against. The old domain entainplc.com fails with a
+    TLS certificate mismatch. The current IR site is entaingroup.com, and its pages open in a normal browser. 2018-2022 not yet checked.
+
+# ---------------------------------------------------------------- Global: alcohol
+
+- id: alc_diageo_net_sales_h
+  title: Diageo net sales, half-yearly (plus quarterly trading statements)
+  publisher: Diageo plc
+  url: https://www.diageo.com/en/investors
+  access: api
+  table_id: "SEC CIK0000835403 companyfacts ifrs-full:Revenue (20-F, 6-K)"
+  geography: global
+  frequency: half-yearly (results); quarterly trading statements (Q1/Q3) with partial figures
+  earliest_period: 2018-06-30 period end in SEC XBRL
+  latest_period: 2025-12-31 (XBRL); Fiscal 27 Q1 trading statement 2026-11 on IR site
+  unit: GBP million to ~FY2023, USD million after (see breaks)
+  currency: GBP then USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Fiscal year ends 30 June. XBRL revenue is tagged in GBP for periods to 2023-06-30 and in USD from 2022-06-30
+    (comparatives), which points to a switch of reporting currency to USD. The date and method were not verified in filing text.
+    Restated regional results were published 2026-10-13. Sheridan's sale completed 2026-01-30.
+  terms: SEC data public domain
+  reliability: audited filing (20-F) / company report (6-K)
+  status: partly verified
+  notes: Volumes in equivalent units not verified.
+
+- id: alc_abinbev_revenue_volume_q
+  title: AB InBev revenue and total volume, quarterly
+  publisher: Anheuser-Busch InBev SA/NV
+  url: https://www.ab-inbev.com/investors/results-center
+  access: api
+  table_id: "SEC CIK0001668717 companyfacts ifrs-full:Revenue (USD). Volumes: not in companyfacts"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018-06-30 period end in SEC XBRL (n=36 facts); 2018Q1 not verified
+  latest_period: 2025-12-31 (XBRL); IR lists Q2 2026 results
+  unit: USD million; volume in hectolitres (hL)
+  currency: USD
+  price_basis: current (revenue); physical (volume)
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: SEC data public domain
+  reliability: audited filing (20-F) / company report (6-K)
+  status: partly verified
+  notes: The IR homepage gives FY25 total volume 561.1m hL. A quarterly volume series would come from press-release 6-Ks, not verified.
+
+# ---------------------------------------------------------------- Global: tobacco
+
+- id: tob_pmi_revenue_q
+  title: Philip Morris International net revenues, quarterly
+  publisher: Philip Morris International Inc.
+  url: https://data.sec.gov/submissions/CIK0001413329.json
+  access: api
+  table_id: "SEC companyfacts us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018Q1
+  latest_period: 2026Q3
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: The "IncludingAssessedTax" tag stops at 2023-03-31. Use ExcludingAssessedTax (net revenues) for consistency.
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: verified
+  notes: Shipment volumes (cigarettes, heated tobacco units) not in companyfacts. The IR earnings list did not render. See tob_pmi_shipments_q.
+
+- id: tob_pmi_shipments_q
+  title: PMI shipment volumes (cigarettes, heated tobacco units), quarterly
+  publisher: Philip Morris International Inc.
+  url: https://www.pmi.com/investor-relations/reports-filings
+  access: not verified
+  table_id: not verified
+  geography: global
+  frequency: not verified
+  earliest_period: not verified
+  latest_period: not verified
+  unit: not verified (expected units/billions of sticks; not checked)
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: not verified
+  reliability: company report
+  status: not found
+  notes: The IR document lists did not render. Next pass - 10-Q MD&A text via SEC.
+
+- id: tob_bat_revenue_h
+  title: British American Tobacco revenue, half-yearly
+  publisher: British American Tobacco p.l.c.
+  url: https://data.sec.gov/submissions/CIK0001303523.json
+  access: api
+  table_id: "SEC companyfacts ifrs-full:Revenue (GBP)"
+  geography: global
+  frequency: half-yearly
+  earliest_period: 2018-06-30 period end in SEC XBRL
+  latest_period: 2025-12-31 (XBRL)
+  unit: GBP million
+  currency: GBP
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Values are restated in later filings (e.g. latest 20-F gives 2023 as GBP 27 283m). Use latest-filed values.
+    Volume categories changed over time (New Categories vs combustibles).
+  terms: SEC data public domain
+  reliability: audited filing (20-F) / company report (6-K)
+  status: verified
+  notes: >
+    Calendar fiscal year (income statement "For years ended 31 December"). Cross-checked 2026-11-29: the FY2025 preliminary results
+    6-K (0001303523-26-000012, prelim_fy2025us.htm) states revenue GBP 25 610m (2024: 25 867m). This matches companyconcept
+    ifrs-full:Revenue. Annual companyconcept values (latest filed) 2018-2025, GBP m: 24 492, 25 877, 25 776, 25 684, 27 655, 27 283, 25 867, 25 610.
+    The same 6-K has annual group volumes: cigarettes 465bn sticks (2024: 505bn), total combustibles 477bn (518bn),
+    modern oral 12.2bn pouches (8.3bn), heated products 20bn sticks (21bn), vapour 538m units (616m).
+    bat.com blocks automated fetches (403) but opens in a normal browser. Its results are PDFs.
+
+# ---------------------------------------------------------------- Global: cinema
+
+- id: cin_amc_revenue_q
+  title: AMC Entertainment total revenues, quarterly
+  publisher: AMC Entertainment Holdings, Inc.
+  url: https://investor.amctheatres.com/financial-information/financial-results
+  access: api
+  table_id: "SEC CIK0001411579 companyfacts us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  geography: global (US + international incl. ODEON/Nordic)
+  frequency: quarterly
+  earliest_period: 2018Q1
+  latest_period: 2026Q3
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: 10-K/A filings for FY2025, FY2024 and FY2022 (reasons not stated). FY2018 release titled "Correcting and Replacing".
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: verified
+  notes: Attendance is not in companyfacts standard tags and not on IR pages read. See cin_amc_attendance_q.
+
+- id: cin_amc_attendance_q
+  title: AMC attendance, quarterly
+  publisher: AMC Entertainment Holdings, Inc.
+  url: https://investor.amctheatres.com/
+  access: not verified
+  table_id: not verified
+  geography: global
+  frequency: not verified
+  earliest_period: not verified
+  latest_period: not verified
+  unit: patrons (not verified)
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: not verified
+  reliability: company report
+  status: not found
+  notes: Next pass - earnings-release 8-K exhibits or 10-Q MD&A text.
+
+- id: cin_cinemark_revenue_q
+  title: Cinemark total revenues, quarterly
+  publisher: Cinemark Holdings, Inc.
+  url: https://ir.cinemark.com/financial-information/financial-results
+  access: api
+  table_id: "SEC CIK0001385280 companyfacts us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  geography: global (US + Latin America)
+  frequency: quarterly
+  earliest_period: 2018Q1
+  latest_period: 2026-03-31 in this tag although a 10-Q was filed 2026-11-03 (a tag change is likely; not verified)
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: partly verified
+  notes: The IR site has "Non-GAAP Measures and Financial Metrics" XLS files, which may hold attendance. Not opened.
+
+- id: cin_cinemark_attendance_q
+  title: Cinemark attendance, quarterly
+  publisher: Cinemark Holdings, Inc.
+  url: https://ir.cinemark.com/financial-information/financial-results
+  access: not verified
+  table_id: not verified
+  geography: global
+  frequency: not verified
+  earliest_period: not verified
+  latest_period: not verified
+  unit: not verified
+  currency: none
+  price_basis: physical
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: not verified
+  reliability: company report
+  status: not found
+  notes: Candidate source is the financial-metrics XLS on the IR site.
+
+# ---------------------------------------------------------------- Global: comparators
+
+- id: cmp_inditex_net_sales_q
+  title: Inditex net sales
+  publisher: Industria de Diseño Textil, S.A. (Inditex)
+  url: https://www.inditex.com/itxcomweb/en/investors
+  access: pdf
+  table_id: not verified (quarterly results PDFs; financial data XLSX covers 2021-2025 annual)
+  geography: global
+  frequency: quarterly (Q1, H1, 9M, FY releases)
+  earliest_period: results listed back to 2017
+  latest_period: 9M FY2026 (scheduled 2 Dec 2026, not yet checked)
+  unit: EUR billion / million
+  currency: EUR (dividend table in €; financial table currency not labelled)
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: Fiscal year ends 31 January (inferred from file names and a share-count date; not stated as a sentence).
+  terms: not verified
+  reliability: company report
+  status: partly verified
+  notes: Not an SEC filer. Releases are cumulative (Q1, H1, 9M), so standalone quarters must be derived.
+
+- id: cmp_hm_net_sales_q
+  title: H&M Group net sales, quarterly
+  publisher: H & M Hennes & Mauritz AB
+  url: https://hmgroup.com/investors/reports/
+  access: pdf
+  table_id: not verified (quarterly reports; "sales development" releases 2013-2023)
+  geography: global
+  frequency: quarterly
+  earliest_period: reports listed back to 2012
+  latest_period: not verified (2026 reports listed)
+  unit: SEK million
+  currency: SEK
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: Fiscal year 1 December - 30 November (stated). No separate sales-development releases seen for 2024-2026.
+  terms: not verified
+  reliability: company report
+  status: partly verified
+  notes: Quarters are Dec-Feb, Mar-May, Jun-Aug, Sep-Nov. Not an SEC filer.
+
+- id: cmp_mcdonalds_revenue_q
+  title: McDonald's total revenues, quarterly
+  publisher: McDonald's Corporation
+  url: https://data.sec.gov/submissions/CIK0000063908.json
+  access: api
+  table_id: "SEC companyfacts us-gaap:Revenues"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018Q1
+  latest_period: 2026Q3
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: not verified (revenue is mostly franchise rent/royalties, not system-wide sales)
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: verified
+  notes: >
+    Cross-checked 2026-11-29 against the company's own release
+    (https://corporate.mcdonalds.com/corpmcd/our-stories/article/Q4-full-year-2025-results.html), which gives growth rates but
+    no dollar totals: FY2025 consolidated revenues +4% and Q4 +10%. companyconcept us-gaap:Revenues gives FY2025 USD 26 885m vs
+    FY2024 25 920m (+3.7%), and Q4 2025 7 008m vs Q4 2024 6 388m (+9.7%, Q4 derived as FY minus Q1-Q3), so both match.
+    FY values 2018-2025, USD m: 21 025, 21 077, 19 208, 23 223, 23 183, 25 494, 25 920, 26 885.
+    corporate.mcdonalds.com blocks automated fetches (403) but opens in a normal browser. Comparable sales not verified.
+
+- id: cmp_booking_revenue_q
+  title: Booking Holdings total revenues, quarterly
+  publisher: Booking Holdings Inc.
+  url: https://data.sec.gov/submissions/CIK0001075531.json
+  access: api
+  table_id: "SEC companyfacts us-gaap:Revenues"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018Q1
+  latest_period: 2026Q3
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: not verified
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: verified
+  notes: Room nights (physical KPI) not verified. Next pass - 10-Q MD&A or earnings 8-K.
+
+- id: cmp_apple_net_sales_q
+  title: Apple total net sales, quarterly
+  publisher: Apple Inc.
+  url: https://data.sec.gov/submissions/CIK0000320193.json
+  access: api
+  table_id: "SEC companyfacts us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  geography: global
+  frequency: quarterly
+  earliest_period: 2018Q1 (period end 2018-03-31)
+  latest_period: 2026-09-26 (fiscal Q4 2026)
+  unit: USD
+  currency: USD
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: Fiscal year ends on the last Saturday of September (SEC fiscalYearEnd 0925), so quarter ends shift by a few days each year.
+  terms: SEC data public domain
+  reliability: audited filing (10-K) / company report (10-Q)
+  status: verified
+  notes: Net sales by product category (iPhone, Mac, iPad, Wearables, Services) are dimensional and not in companyfacts. Not verified. The IR page content did not load.
+
+- id: cmp_loreal_sales_q
+  title: L'Oréal sales, quarterly (Q1, H1, 9M, FY)
+  publisher: L'Oréal S.A.
+  url: https://www.loreal-finance.com/fr/resultats
+  access: pdf
+  table_id: not verified (presentations and half-year reports)
+  geography: global
+  frequency: quarterly sales releases; half-yearly full results
+  earliest_period: 2014 on results page
+  latest_period: not verified (FY2025 published 2026-02-12)
+  unit: EUR billion / million
+  currency: EUR
+  price_basis: current
+  seasonally_adjusted: false
+  known_breaks: >
+    Division "Cosmétique Active" appears in the Feb 2022 list and "Beauté Dermatologique" from Feb 2023,
+    which looks like a rename (inferred from presentation titles).
+  terms: not verified
+  reliability: company report
+  status: partly verified
+  notes: Not an SEC filer. Fiscal year assumed calendar (not stated). Divisions are Consumer Products, Professional Products, Luxe and Dermatological Beauty.

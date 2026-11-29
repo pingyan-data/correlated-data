@@ -1,1 +1,56 @@
 # correlated-data
+
+Data behind the planned **Correlated** section of [data5pm.com](https://data5pm.com/correlated/).
+
+## Purpose
+
+This repo tests one idea. In an economic downturn, does spending on "instant pleasures" (gambling, cinema, alcohol, tobacco) keep rising while spending on restaurants, clothes, shoes, electronics and travel falls? Global sales of the biggest GLP-1 weight-loss drugs are tracked alongside.
+
+Sweden is covered in detail with official statistics. The global side uses big listed companies, with numbers taken only from official filings or the companies' own interim reports. Each series will become a simple time-series line on the site.
+
+Time window: 2018 to the latest available period. Monthly or quarterly where possible, annual only when nothing finer exists.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `sources.yaml` | One entry per series: where it comes from, what it measures, coverage, status |
+| `raw/` | Original files exactly as downloaded. Never edited. |
+| `clean/` | Tidy CSVs: `date, series_id, value, unit, source_id` |
+| `scripts/` | Fetch and clean scripts |
+| `manifest.csv` | One row per raw file: `file, source_id, source_url, fetched_at_utc, sha256, bytes` |
+
+## How to reproduce
+
+Status: inventory only. No data has been fetched yet.
+
+The planned flow:
+
+1. A fetch script reads `sources.yaml` and downloads each `verified` source into `raw/`. It appends a row to `manifest.csv` with the UTC time, SHA-256 and size.
+2. A clean script turns each raw file into a tidy CSV in `clean/`.
+3. Anyone can check `raw/` against `manifest.csv` with `shasum -a 256`.
+
+SEC EDGAR requests need a User-Agent with a contact email. Scripts will read it from the environment variable `SEC_CONTACT` and never store it in the repo. They will stay under SEC's limit of 10 requests per second.
+
+## Attribution and licence notes per source
+
+| Source | Licence / terms (as checked 2026-11-29) |
+|---|---|
+| Statistics Sweden (SCB), PxWebApi | Open data, CC BY 4.0 per SCB's open-data policy (licence page not re-checked). Cite "Source: Statistics Sweden". |
+| Sveriges Riksbank, SWEA API | Free of charge, rate-limited per IP. Reuse licence not stated. |
+| Konjunkturinstitutet, statistik.konj.se | Official statistics. Terms not verified. |
+| Myndigheten för kulturanalys | Page says official statistics are free to use. Status of the film tables not stated. |
+| Svenska Filminstitutet | Not verified. |
+| Spelinspektionen | No terms on the statistics page. robots.txt allows all. |
+| Tillväxtverket | Official statistics. Terms not verified. |
+| Systembolaget | **Restrictive.** Terms allow copying for private use only and forbid automated tools for providing information about alcoholic beverages. Not fetched until the owner decides. |
+| CAN | No reuse terms stated. |
+| SEC EDGAR (US filers and foreign 20-F/6-K filers) | US government data, public domain. Fair-access policy applies. |
+| Company investor-relations sites (Novo Nordisk, Inditex, H&M, L'Oréal, Entain, others) | Terms not verified. Figures will be cited to the specific report. |
+
+## Caveats
+
+- **COVID 2020-2021.** Restrictions closed or limited restaurants and cinemas in 2020-2021. Falls in those years reflect closures, not a money (income) effect.
+- **Nominal vs real.** Current-price (nominal) series rise with inflation. Where a source has fixed prices or a volume measure, both are kept. Do not compare a nominal line with a real one.
+- **Company figures.** Revenue is global and affected by exchange rates, and is kept in each company's reporting currency for now. Fiscal years differ: H&M ends 30 November, Diageo 30 June, Inditex 31 January, Apple late September.
+- **Structural breaks.** Swedish gambling was re-regulated on 1 January 2019. SCB guest nights stop in 2021 and continue at Tillväxtverket from 2022. SCB consumption tables follow COICOP 2018. See `known_breaks` in `sources.yaml`.
